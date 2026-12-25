@@ -1,0 +1,323 @@
+% Acyclic and star colorings of a graph and of its bipartite double cover. Dylan Ireland, December 2026.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Acyclic and star colorings of a graph and of its bipartite double cover}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.5in}
+\setlength{\textheight}{9.3in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\ca}{\chi_{\mathrm a}}
+\newcommand{\cs}{\chi_{\mathrm s}}
+
+\title[Colorings of bipartite double covers]{Acyclic and star colorings of a graph and of its bipartite double cover}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{05C15, 05C76, 05C80}
+\keywords{acyclic coloring, star coloring, direct product, bipartite double cover, affine plane}
+
+\begin{document}
+
+\begin{abstract}
+A proper coloring of the vertices of a graph is acyclic if no cycle has only two colors, and the acyclic chromatic number
+$\chi_a(G)$ is the least number of colors in such a coloring. The direct product $G\times K_2$ is the bipartite double cover of
+$G$. \v{S}pacapan and Tepeh Horvat proved in 2008 that $\chi_a(G\times K_2)\le\chi_a(G)$ and that $\chi_a(G)\le2n^2-n$ for
+$n=\chi_a(G\times K_2)$, and they asked whether $\chi_a(G\times K_2)\ge c\,\chi_a(G)$ holds for some constant $c>0$. We show that
+the answer is no. There are graphs $G$ for which $n=\chi_a(G\times K_2)$ is arbitrarily large and $\chi_a(G)$ is at least
+$n^{6/5}/(16(\ln n)^{1/5})$. The same graphs show the same for the star chromatic number, where no path with four vertices may
+have only two colors. The proof is short, and all constants are explicit. The vertices are the points of many affine planes,
+and any two planes are joined along a random matching of parallel lines. We also give the smallest graph with
+$\chi_a(G\times K_2)<\chi_a(G)$. It has six vertices.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+All graphs in this paper are finite and simple. A proper coloring of the vertices of a graph is called \emph{acyclic} if no cycle
+has only two colors. It is called a \emph{star coloring} if no path with four vertices has only two colors. In other words, the
+union of any two color classes induces a forest in the first case, and a forest whose components are stars in the second case. The
+least numbers of colors are the \emph{acyclic chromatic number} $\ca(G)$ and the \emph{star chromatic number} $\cs(G)$. A cycle with
+two colors contains a path with four vertices, so $\ca(G)\le\cs(G)$. Acyclic colorings go back to Gr\"unbaum \cite{G}, and for star
+colorings we refer to \cite{A}.
+
+The \emph{direct product} $G\times K_2$ has two vertices $(v,1)$ and $(v,2)$ for every vertex $v$ of $G$, and $(u,1)$ is adjacent to
+$(v,2)$ if $u$ is adjacent to $v$ in $G$. There are no other edges. This graph is also called the bipartite double cover of $G$. If
+$f$ is an acyclic coloring of $G$, then $(v,i)\mapsto f(v)$ is an acyclic coloring of $G\times K_2$. So
+$\ca(G\times K_2)\le\ca(G)$, as \v{S}pacapan and Tepeh Horvat \cite[Lemma 2.6]{ST} observed. They also proved that
+\begin{equation}\label{eq:square}
+  \ca(G)\le2n^2-n\qquad\text{for }n=\ca(G\times K_2)
+\end{equation}
+\cite[Theorem 2.7]{ST}, gave a graph with $18$ vertices, $\ca(G)=4$ and $\ca(G\times K_2)=3$, and asked the following
+\cite[Question 2.9]{ST}: \emph{Is $\ca(G\times K_2)\ge c\,\ca(G)$ for some constant $c>0$?}
+
+The answer is no.
+
+\begin{theorem}\label{thm:main}
+For every prime number $q$ and every $N\ge2$ there is a graph $G$ with $q^2N$ vertices such that
+\[
+  \cs(G\times K_2)\le2qN\qquad\text{and}\qquad\ca(G)\ge q^2N-17q^6\ln(q^2N).
+\]
+\end{theorem}
+
+For fixed $q$ and large $N$ the graph $G$ needs almost as many colors as it has vertices, and $G\times K_2$ needs only about $2/q$
+times as many. Since $\ca\le\cs$, this is true for acyclic colorings and for star colorings. If $N$ is chosen of the order
+$q^4\ln q$, we get a power of the number of colors.
+
+\begin{corollary}\label{cor:power}
+There are graphs $G$ for which $n=\ca(G\times K_2)$ is arbitrarily large and
+\[
+  \ca(G)\ge\frac{n^{6/5}}{16\,(\ln n)^{1/5}} .
+\]
+The same is true with $\cs$ instead of $\ca$ in both places.
+\end{corollary}
+
+So the exponent $2$ in \eqref{eq:square} cannot be replaced by a number below $6/5$. In Section~\ref{sec:star} we show that
+\eqref{eq:square} is also true for the star chromatic number.
+
+The idea is this. The vertices of $G$ are points $(i,x,y)$ with the coordinates $x$ and $y$ in a plane with the number $i$. The color of
+$((i,x,y),1)$ depends only on $i$ and $x$, and the color of $((i,x,y),2)$ only on $i$ and $y$. The edges of $G$ are such that a set
+with constant $x$ in one plane and a set with constant $y$ in another plane never span a path with four vertices. In $G$ itself, on the
+other hand, there are so many cycles of length four that only few pairs of points can have a common color.
+
+\section{Small examples}
+
+Let $G$ be the graph with the vertices $a,b,c,x,y,z$, in which $bc$ and $yz$ and all nine pairs of a vertex in $\{a,b,c\}$ and a
+vertex in $\{x,y,z\}$ are edges, see Figure~\ref{fig:six}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.9,v/.style={circle,draw,inner sep=2pt,font=\small}]
+  \node[v] (a) at (0,2.6) {$a$};
+  \node[v] (b) at (0,1.3) {$b$};
+  \node[v] (c) at (0,0) {$c$};
+  \node[v] (x) at (3.4,2.6) {$x$};
+  \node[v] (y) at (3.4,1.3) {$y$};
+  \node[v] (z) at (3.4,0) {$z$};
+  \draw (a)--(x) (a)--(y) (a)--(z);
+  \draw (b)--(x) (b)--(y) (b)--(z);
+  \draw (c)--(x) (c)--(y) (c)--(z);
+  \draw[very thick] (b)--(c) (y)--(z);
+  \node[left] at (-0.35,2.6) {$1\,1$};
+  \node[left] at (-0.35,1.3) {$1\,2$};
+  \node[left] at (-0.35,0) {$1\,3$};
+  \node[right] at (3.75,2.6) {$4\,4$};
+  \node[right] at (3.75,1.3) {$4\,2$};
+  \node[right] at (3.75,0) {$4\,3$};
+\end{tikzpicture}
+\caption{The smallest graph with $\ca(G\times K_2)<\ca(G)$. The two numbers at a vertex $v$ are the colors of $(v,1)$ and $(v,2)$ in
+an acyclic coloring of $G\times K_2$ with $4$ colors. The graph $G$ itself needs $5$ colors.}
+\label{fig:six}
+\end{figure}
+
+\begin{proposition}\label{prop:six}
+This graph has $\ca(G)=5$ and $\ca(G\times K_2)\le4$.
+\end{proposition}
+
+\begin{proof}
+In an acyclic coloring of $G$ it is impossible that two of the vertices $a,b,c$ have the same color and two of the vertices $x,y,z$
+have the same color, because these four vertices form a cycle. So one of the two triples has three colors, and the other triple needs
+at least two other colors, since it contains an edge. If $a$ and $b$ have the same color and the other vertices have different new
+colors, the coloring is acyclic. Hence $\ca(G)=5$.
+
+The coloring of $G\times K_2$ in Figure~\ref{fig:six} has the color classes
+\[
+  F_1=\{a_1,b_1,c_1,a_2\},\quad F_4=\{x_1,y_1,z_1,x_2\},\quad F_2=\{b_2,y_2\},\quad F_3=\{c_2,z_2\},
+\]
+where $v_i$ stands for $(v,i)$. The edges between two classes are as follows.
+\begin{center}
+\begin{tabular}{ll}
+$F_1,F_4$: $a_1x_2$, $b_1x_2$, $c_1x_2$, $a_2x_1$, $a_2y_1$, $a_2z_1$&\quad$F_1,F_2$: $a_1y_2$, $b_1y_2$, $c_1y_2$, $c_1b_2$\\
+$F_1,F_3$: $a_1z_2$, $b_1z_2$, $c_1z_2$, $b_1c_2$&\quad$F_4,F_2$: $x_1b_2$, $y_1b_2$, $z_1b_2$, $z_1y_2$\\
+$F_4,F_3$: $x_1c_2$, $y_1c_2$, $z_1c_2$, $y_1z_2$&\quad$F_2,F_3$: none
+\end{tabular}
+\end{center}
+Each of these graphs is a forest, and no class contains an edge.
+\end{proof}
+
+A computer search shows that no graph with fewer vertices has $\ca(G\times K_2)<\ca(G)$ and that this is the only one with six
+vertices. It also shows that $\ca(G\times K_2)=4$. For star colorings the smallest example is the cycle $C_5$. It has $\cs(C_5)=4$, and
+$C_5\times K_2=C_{10}$ has the star coloring $1,2,3,1,2,3,1,2,1,3$ along the cycle.
+
+\section{The construction}
+
+Let $q$ be a prime number and $\mathbb F$ the field with $q$ elements. The elements of $\mathbb F^2$ are called points. The $q^2+q$
+lines in $\mathbb F^2$ fall into $q+1$ \emph{directions}: the $q$ lines $x=\gamma$ have one direction, and for each $\mu\in\mathbb F$
+the $q$ lines $y=\mu x+\gamma$ have one direction. We use three simple facts. The $q$ lines of one direction form a partition of the
+points into sets with $q$ elements. Two lines of different directions have exactly one common point. Through any two points there is
+exactly one line.
+
+Let $N\ge2$. The vertices of $G$ are the elements $(i,x,y)$ of $\{1,\dots,N\}\times\mathbb F^2$. Those with the first entry $i$ form
+the \emph{plane} $i$, which is a copy of $\mathbb F^2$. For all $1\le h<i\le N$ we choose a direction $d_{hi}$ and a bijection $\pi_{hi}$
+from the lines with this direction in the plane $h$ to the lines with this direction in the plane $i$. We say that each line is
+\emph{matched} with its image, and join every point of a line in the plane $h$ to every point of the line in the plane $i$ with which it
+is matched. There are no edges inside a plane. So between any two planes there are $q$ disjoint copies of the complete bipartite graph
+$K_{q,q}$.
+
+\begin{lemma}\label{lem:upper}
+$\cs(G\times K_2)\le2qN$ for every choice of the directions $d_{hi}$ and the bijections $\pi_{hi}$.
+\end{lemma}
+
+\begin{proof}
+The vertex $((i,x,y),1)$ gets the color $(i,x,1)$ and the vertex $((i,x,y),2)$ gets the color $(i,y,2)$. These are at most $2qN$
+colors. Edges of $G\times K_2$ connect vertices with different last entries and in different planes. So there are no edges inside the
+color classes, and between two different classes there can only be edges if they belong to the colors $(i,x,1)$ and $(h,y,2)$ with
+$i\ne h$.
+
+The points of the first class are a line $R$ in the plane $i$ on which the first coordinate is constant, and those of the second class
+are a line $S$ in the plane $h$ on which the second coordinate is constant. Let $d$ be the direction that was chosen for the planes $h$
+and $i$. The directions of $R$ and $S$ are different, so at least one of them is not $d$. Suppose that the direction of $R$ is not $d$.
+A point of $S$ is only adjacent to the points on one line of direction $d$ in the plane $i$, and this line has exactly one point in
+common with $R$. So every vertex of the second class has at most one neighbor in the first class. If the direction of $S$ is not $d$,
+then every vertex of the first class has at most one neighbor in the second class, by the same argument. In both cases the components
+of the graph between the two classes are stars.
+\end{proof}
+
+\section{The lower bound}
+
+Now we choose all $d_{hi}$ and $\pi_{hi}$ independently and uniformly at random. Then the following is true.
+\begin{enumerate}
+\item[(a)] Two given points in different planes are adjacent with probability $1/q$, because for every direction $d_{hi}$ the lines
+through them are matched with probability $1/q$.
+\item[(b)] Two given lines with the same direction in different planes are matched with probability $1/(q(q+1))$, because their
+direction is chosen with probability $1/(q+1)$.
+\end{enumerate}
+Two vertices of $G$ in different planes are called a \emph{cross pair}. Two disjoint pairs $\{u,u'\}$ and $\{w,w'\}$ of vertices are
+\emph{joined} if $uw$, $uw'$, $u'w$ and $u'w'$ are edges of $G$. Let
+\[
+  \lambda=\ln(q^2N),\qquad s=\lceil2q(q+1)\lambda\rceil,\qquad t=\lceil4q^4\lambda\rceil .
+\]
+
+\begin{lemma}\label{lem:random}
+With positive probability $G$ has the following two properties.
+\begin{enumerate}
+\item[(A)] If one line is chosen in each of $s+1$ different planes, and all these lines have the same direction, then two of them are
+matched.
+\item[(B)] Among any $t+1$ cross pairs such that no plane meets two of them there are two that are joined.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+There are at most $(q+1)(qN)^{s+1}$ ways to choose the lines in (A). For each of them the $s(s+1)/2$ events that two of the lines are
+matched belong to different pairs of planes, so they are independent. By (b) the probability that (A) is false is at most
+\[
+  (q+1)\,(qN)^{s+1}\Bigl(1-\frac1{q(q+1)}\Bigr)^{s(s+1)/2}\le(q+1)\,(qN)^{s+1}\exp\Bigl(-\frac{s(s+1)}{2q(q+1)}\Bigr)
+  \le(q+1)\,(qN)^{s+1}(q^2N)^{-(s+1)}=\frac{q+1}{q^{s+1}},
+\]
+and this is less than $1/2$, since $s\ge3$.
+
+Let $\{u,u'\}$ and $\{w,w'\}$ be cross pairs such that no plane meets both. The four edges between them belong to four different pairs
+of planes, so they are present independently, and by (a) the two pairs are joined with probability $q^{-4}$. For $t+1$ cross pairs as in
+(B) the $t(t+1)/2$ events that two of them are joined belong to disjoint sets of pairs of planes, so they are independent as well. There
+are at most $\frac12(q^2N)^2$ cross pairs. So the probability that (B) is false is at most
+\[
+  \Bigl(\frac{(q^2N)^2}2\Bigr)^{t+1}\bigl(1-q^{-4}\bigr)^{t(t+1)/2}\le\frac{(q^2N)^{2(t+1)}}{2^{t+1}}\exp\Bigl(-\frac{t(t+1)}{2q^4}\Bigr)
+  \le2^{-(t+1)}<\frac12 .
+\]
+Hence (A) and (B) are true at the same time with positive probability.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Take a graph $G$ with the properties (A) and (B). By Lemma~\ref{lem:upper} we only have to consider an acyclic coloring $f$ of $G$ and
+to find many colors. Choose as many pairwise disjoint pairs of vertices as possible such that the two vertices of each pair have the
+same color. All vertices that are not in these pairs have different colors. So if $z_1$ of the pairs are inside a plane and $z_2$ of
+them are cross pairs, then $f$ has at least $q^2N-2z_1-2z_2$ colors. No two of the pairs $\{u,u'\}$ and $\{w,w'\}$ are joined, because
+otherwise $u,w,u',w'$ is a cycle with two colors.
+
+Consider a direction $d$ and all planes that contain one of the pairs on a line with the direction $d$. If there were $s+1$ such planes,
+then by (A) two of these lines in different planes would be matched, and the pairs on them would be joined. So there are at most $s$ such
+planes for each of the $q+1$ directions. Every pair inside a plane is on a line, and a plane contains at most $q^2/2$ disjoint pairs.
+Hence $z_1\le(q+1)s\,q^2/2$.
+
+A cross pair meets two planes, and at most $2q^2-1$ of our pairs, including this one, meet one of these two planes. So if
+$z_2>(2q^2-1)t$, then we could choose $t+1$ of the cross pairs one after the other such that no plane meets two of them. By (B) two of
+them would be joined, a contradiction. Hence $z_2\le(2q^2-1)t$.
+
+Altogether we get
+\begin{align*}
+  2z_1+2z_2&\le q^2(q+1)\bigl(2q(q+1)\lambda+1\bigr)+2(2q^2-1)\bigl(4q^4\lambda+1\bigr)\\
+  &=16q^6\lambda+2q^3(q-1)^2\lambda+q^3+5q^2-2\ \le\ 17q^6\lambda .
+\end{align*}
+Here we used that $(q-1)^2/q^3\le4/27$ for all $q\ge2$, so that $2q^3(q-1)^2\lambda<\frac13q^6\lambda$, and that
+$q^3+5q^2<\frac23q^6\lambda$, because $\lambda\ge\ln8>2$. So $f$ has at least $q^2N-17q^6\ln(q^2N)$ colors.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:power}]
+Let $q\ge3$ be a prime number and $N=\lceil400q^4\ln q\rceil$. Then $N\le401q^4\ln q$ and $\ln(q^2N)\le6\ln q+\ln\ln q+6$. Since
+$34\,(6\ln q+\ln\ln q+6)<400\ln q$ for all $q\ge3$, we have $17q^6\ln(q^2N)\le q^2N/2$. So the graph $G$ of Theorem~\ref{thm:main}
+satisfies $\ca(G)\ge q^2N/2$. Let $n=\ca(G\times K_2)$ or $n=\cs(G\times K_2)$. In both cases $n\le2qN\le801q^5\ln q$, and
+\[
+  \cs(G)\ge\ca(G)\ge\frac{q^2N}2=\frac q4\cdot2qN\ge\frac{qn}4 .
+\]
+By \eqref{eq:square} we have $2n^2\ge\ca(G)\ge q^2N/2\ge200q^6\ln q$. So $n\ge q$, and $n$ tends to infinity with $q$. From
+$n\le801q^5\ln n$ we get $q\ge(n/(801\ln n))^{1/5}$. Now $4\cdot801^{1/5}<16$ gives the claim.
+\end{proof}
+
+\section{Star colorings}\label{sec:star}
+
+\begin{proposition}\label{prop:star}
+$\cs(G)\le2n^2-n$ for $n=\cs(G\times K_2)$ and every graph $G$.
+\end{proposition}
+
+\begin{proof}
+We follow the proof of \cite[Theorem 2.7]{ST}. Let $f$ be a star coloring of $G\times K_2$ with the colors $1,\dots,n$, and let $F_{ij}$
+be the set of all vertices $v$ of $G$ with $f(v,1)=i$ and $f(v,2)=j$. The sets $F_{ii}$ are independent in $G$. Let $i\ne j$. Suppose
+that $F_{ij}$ contains a path $v_1,v_2,v_3,v_4$ of $G$ or a triangle $v_1,v_2,v_3$, and let $v_4=v_1$ in the second case. Then
+$(v_1,1),(v_2,2),(v_3,1),(v_4,2)$ is a path in $G\times K_2$ with the colors $i,j,i,j$, a contradiction. So $F_{ij}$ induces a graph
+without triangles and without paths with four vertices, and the components of such a graph are stars. In the same way there is no path
+$v_1,v_2,v_3,v_4$ in $G$ that alternates between two
+different sets $F_{ij}$ and $F_{kl}$, since it would give a path with the colors $i,l,i,l$. Now color each set $F_{ii}$ with one color
+and each set $F_{ij}$ with $i\ne j$ with two colors, one for the centers and one for the leaves of the stars, with different colors
+for different sets. This is a star coloring of $G$ with at most $n+2n(n-1)=2n^2-n$ colors.
+\end{proof}
+
+\section{Computations and questions}
+
+The proofs do not depend on a computer. Two programs in the ancillary files test the statements from the definitions. They compute
+the numbers for all connected graphs with at most six vertices, check the coloring of Lemma~\ref{lem:upper} for random choices with
+$q\le7$, count the probabilities in (a) and (b) for $q\le5$, and test the inequalities with explicit constants for all prime numbers $q$
+below $2000$. For the M\"obius ladder $G$ with eight vertices, which is a cycle of length eight with its four longest diagonals, they
+find $\cs(G)=6$ and $\cs(G\times K_2)=4$, and $\ca(G)=4$ and $\ca(G\times K_2)=3$.
+
+\begin{enumerate}
+\item Let $\alpha$ be the infimum of all numbers $e$ such that $\ca(G)\le C\,\ca(G\times K_2)^e$ for some constant $C$ and all graphs $G$.
+By \eqref{eq:square} and Corollary~\ref{cor:power} we have $6/5\le\alpha\le2$. What is the value of $\alpha$?
+\item Is $\ca(G\times H)\ge\min\{\ca(G),\ca(H)\}$ for all graphs $G$ and $H$? This is \cite[Question 2.10]{ST}. Our graphs do not answer
+it.
+\end{enumerate}
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes
+full responsibility for the contents.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{A}
+M. O. Albertson, G. G. Chappell, H. A. Kierstead, A. K\"undgen, and R. Ramamurthi, Coloring with no 2-colored $P_4$'s,
+\emph{Electron. J. Combin.} \textbf{11} (2004), R26. \href{https://doi.org/10.37236/1779}{doi:10.37236/1779}.
+
+\bibitem{G}
+B. Gr\"unbaum, Acyclic colorings of planar graphs, \emph{Israel J. Math.} \textbf{14} (1973), 390-408.
+\href{https://doi.org/10.1007/BF02764716}{doi:10.1007/BF02764716}.
+
+\bibitem{ST}
+S. \v{S}pacapan and A. Tepeh Horvat, On acyclic colorings of direct products, \emph{Discuss. Math. Graph Theory} \textbf{28}
+(2008), 323-333. \href{https://doi.org/10.7151/dmgt.1408}{doi:10.7151/dmgt.1408}.
+
+\end{thebibliography}
+
+\end{document}
